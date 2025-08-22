@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Digital Analyzer</title></head>
+<body>
+  <h2>Check Your Digital Score</h2>
+  <input id="linkedin" placeholder="LinkedIn URL"><br>
+  <input id="github" placeholder="GitHub URL"><br>
+  <input id="company" placeholder="Target Company"><br>
+  <button onclick="analyze()">Analyze</button>
+
+  <p id="result"></p>
+
+  <script>
+    async function analyze() {
+      const response = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          linkedInUrl: document.getElementById("linkedin").value,
+          githubUrl: document.getElementById("github").value,
+          company: document.getElementById("company").value
+        })
+      });
+      const data = await response.text();
+      document.getElementById("result").innerText = data;
+    }
+  </script>
+</body>
+</html>
