@@ -40,6 +40,9 @@ public class OpenAIService {
         String json = new Gson().toJson(requestMap);
 
         System.out.println(json);
+
+        System.out.println(json);
+        System.out.println(json);
         RequestBody body = RequestBody.create(mediaType, json);
 
 //        RequestBody body = RequestBody.create("{\n  \"model\": \"gpt-3.5-turbo\", \n  \"messages\": [{\"role\": \"user\", \"content\": \"" + prompt + "\"}] \n}", mediaType);
