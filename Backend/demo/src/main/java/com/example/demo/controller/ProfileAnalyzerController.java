@@ -8,6 +8,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
+
 public class ProfileAnalyzerController {
 
     private final OpenAIService openAIService;
