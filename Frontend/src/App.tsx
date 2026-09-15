@@ -44,6 +44,11 @@ import SignIn from "./pages/SignIn";
 import ProfileSetup from "./pages/ProfileSetup";
 import Results from "./pages/Results";
 import NotFound from "./pages/NotFound";
+import SignUp from "./pages/SignUp"; // ✅ Import SignUp page
+import BackendTest from "./pages/BackendTest";
+// import WelcomePage from "./pages/WelcomePage";
+import Profile from "./pages/Profile";
+
 
 const queryClient = new QueryClient();
 const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID; // ✅ Get from .env
@@ -58,8 +63,12 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/signin" element={<SignIn />} />
+            <Route path="/signup" element={<SignUp />} /> {/* ✅ Add SignUp route */}
+            <Route path="/profile/:id" element={<Profile />} /> {/* ✅ Add Profile route */}
             <Route path="/profile-setup" element={<ProfileSetup />} />
             <Route path="/results" element={<Results />} />
+            <Route path="/backend-test" element={<BackendTest />} /> {/* ✅ Add BackendTest route */}
+            {/* <Route path="/welcome" element={<WelcomePage />} /> {/* ✅ Add WelcomePage route */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
